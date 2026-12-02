@@ -1,0 +1,31 @@
+{
+  "name": "Pagamento",
+  "type": "object",
+  "properties": {
+    "matricula_id": {
+      "type": "string"
+    },
+    "valor": {
+      "type": "number"
+    },
+    "data_pagamento": {
+      "type": "string"
+    },
+    "metodo": {
+      "type": "string",
+      "enum": [
+        "Pix",
+        "Dinheiro",
+        "Cart\u00e3o de Cr\u00e9dito",
+        "Cart\u00e3o de D\u00e9bito"
+      ]
+    },
+    "observacoes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "matricula_id",
+    "valor"
+  ]
+}

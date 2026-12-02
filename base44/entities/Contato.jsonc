@@ -1,0 +1,32 @@
+{
+  "name": "Contato",
+  "type": "object",
+  "properties": {
+    "nome": {
+      "type": "string"
+    },
+    "telefone": {
+      "type": "string"
+    },
+    "interesse": {
+      "type": "string"
+    },
+    "origem": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "novo",
+        "em_atendimento",
+        "convertido",
+        "arquivado"
+      ],
+      "default": "novo"
+    }
+  },
+  "required": [
+    "nome",
+    "telefone"
+  ]
+}

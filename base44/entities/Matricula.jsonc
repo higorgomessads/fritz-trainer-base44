@@ -1,0 +1,31 @@
+{
+  "name": "Matricula",
+  "type": "object",
+  "properties": {
+    "aluno_id": {
+      "type": "string"
+    },
+    "plano_id": {
+      "type": "string"
+    },
+    "data_inicio": {
+      "type": "string"
+    },
+    "data_vencimento": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativa",
+        "vencida",
+        "cancelada"
+      ],
+      "default": "ativa"
+    }
+  },
+  "required": [
+    "aluno_id",
+    "plano_id"
+  ]
+}

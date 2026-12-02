@@ -1,0 +1,93 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap');
+
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  :root {
+
+    --accent: 172.3 65% 43.7%;
+
+    --accent-foreground: 222.2 84% 4.9%;
+
+    --background: 80 14.3% 95.9%;
+
+    --border: 80 20% 90%;
+
+    --card: 80 14.3% 95.9%;
+
+    --card-foreground: 222.2 84% 4.9%;
+
+    --destructive: 0 84.2% 60.2%;
+
+    --destructive-foreground: 210 40% 98%;
+
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    --font-heading: 'Barlow Condensed', system-ui, sans-serif;
+
+    --foreground: 150 11.1% 3.5%;
+
+    --input: 80 20% 90%;
+
+    --muted: 80 8.58% 92.9%;
+
+    --muted-foreground: 222.2 84% 4.9%;
+
+    --popover: 80 14.3% 95.9%;
+
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 142.3 65% 43.7%;
+
+    --primary-foreground: 222.2 84% 4.9%;
+
+    --radius: 0;
+
+    --ring: 143.8 75.7% 33.9%;
+
+    --secondary: 135 34.8% 91%;
+
+    --secondary-foreground: 222.2 84% 4.9%;
+
+  }
+}
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+
+body { font-family: var(--font-body) !important; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading) !important; }
+
+
+
+@keyframes floatA { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(3deg); } }
+@keyframes floatB { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-15px) rotate(-2deg); } }
+@keyframes floatC { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-25px) rotate(2deg); } }
+@keyframes gradient-x { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.animate-gradient-x { animation: gradient-x 6s ease infinite; background-size: 200% auto; }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 30s linear infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.font-display { font-family: 'Barlow Condensed', sans-serif; }
+h1, h2, h3, h4 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: -0.01em; }
+html { scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: hsl(var(--primary)); }
+::-webkit-scrollbar-track { background: hsl(var(--foreground)); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
