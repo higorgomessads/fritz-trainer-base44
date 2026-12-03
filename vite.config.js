@@ -16,6 +16,8 @@ const BROWSER_PREBUNDLE = [
   "seroval", "seroval-plugins/web", "cookie-es",
 ];
 
+const isVercel = process.env.VERCEL === "1";
+
 export default defineConfig({
   optimizeDeps: { include: [...PREBUNDLE, ...BROWSER_PREBUNDLE] },
   environments: {
@@ -31,8 +33,8 @@ export default defineConfig({
       analyticsTracker: true,
       visualEditAgent: true,
     }),
-    cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: false }),
+    !isVercel && cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: false }),
     tanstackStart({ srcDirectory: "src" }),
     react(),
-  ],
+  ].filter(Boolean),
 });
