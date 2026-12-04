@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && node -e \"require('fs').cpSync('dist/server', 'api/_server', { recursive: true })\"",
-    "lint:fix": "eslint . --fix",
+    "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
