@@ -1,5 +1,5 @@
 {
-  "buildCommand": "vite build && npx esbuild dist/server/server.js --bundle --platform=node --format=esm --outfile=api/_ssr.mjs",
+  "buildCommand": "vite build && npx esbuild dist/server/server.js --bundle --platform=node --format=esm --packages=external --outfile=api/_ssr.mjs",
   "outputDirectory": "dist/client",
   "rewrites": [
     {
