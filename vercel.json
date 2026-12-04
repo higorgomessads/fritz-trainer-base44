@@ -1,7 +1,5 @@
 {
   "rewrites": [
-    { "source": "/assets/(.*)", "destination": "/dist/client/assets/$1" },
-    { "source": "/(.*\\.(?:js|css|svg|png|jpg|jpeg|webp|woff2?|json|ico))", "destination": "/dist/client/$1" },
-    { "source": "/(.*)", "destination": "/api" }
+    { "source": "/((?!assets/|.*\\..*).*)", "destination": "/api" }
   ]
 }
