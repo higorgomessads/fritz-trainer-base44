@@ -1,4 +1,4 @@
-import server from "./_server/index.js";
+import server from "../dist/server/index.js";
 
 export default async function handler(req, res) {
   try {
