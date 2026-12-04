@@ -1,7 +1,18 @@
-import server from "../dist/server/index.js";
+let cachedServer;
+
+async function getServer() {
+  if (!cachedServer) {
+    const serverUrl = new URL("./_ssr.mjs", import.meta.url).href;
+    const mod = await import(serverUrl);
+    cachedServer = mod.default ?? mod;
+  }
+  return cachedServer;
+}
 
 export default async function handler(req, res) {
   try {
+    const server = await getServer();
+
     const protocol = req.headers["x-forwarded-proto"] || "https";
     const host = req.headers["x-forwarded-host"] || req.headers.host;
     const url = new URL(req.url, `${protocol}://${host}`);
@@ -44,4 +55,4 @@ export default async function handler(req, res) {
     console.error("Erro SSR Vercel:", err);
     res.status(500).send("Erro interno no servidor SSR");
   }
-}
+} 
