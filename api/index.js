@@ -2,7 +2,7 @@ let cachedServer;
 
 async function getServer() {
   if (!cachedServer) {
-    const serverUrl = new URL("../dist/server/index.js", import.meta.url).href;
+    const serverUrl = new URL("./_ssr.mjs", import.meta.url).href;
     const mod = await import(serverUrl);
     cachedServer = mod.default ?? mod;
   }
@@ -55,4 +55,4 @@ export default async function handler(req, res) {
     console.error("Erro SSR Vercel:", err);
     res.status(500).send("Erro interno no servidor SSR");
   }
-}
+} 

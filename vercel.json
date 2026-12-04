@@ -1,10 +1,10 @@
 {
-  "functions": {
-    "api/index.js": {
-      "includeFiles": "dist/server/**"
-    }
-  },
+  "buildCommand": "vite build && npx esbuild dist/server/index.js --bundle --platform=node --format=esm --outfile=api/_ssr.mjs",
+  "outputDirectory": "dist/client",
   "rewrites": [
-    { "source": "/((?!assets/|.*\\..*).*)", "destination": "/api" }
+    {
+      "source": "/((?!assets/|.*\\..*).*)",
+      "destination": "/api"
+    }
   ]
 }
