@@ -20,6 +20,64 @@ export function LoginPage() {
   const [busy, setBusy] = useState(false);
   const [mfaChallenge, setMfaChallenge] = useState(null);
 
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash || !hash.includes("access_token=")) return;
+
+    const params = new URLSearchParams(hash.replace(/^#/, ""));
+    const accessToken = params.get("access_token");
+    const rawState = params.get("state");
+
+    if (!accessToken) return;
+
+    // Limpa o hash da URL para não deixar o token exposto na barra de endereço
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+
+    setBusy(true);
+    setError("");
+
+    (async () => {
+      try {
+        const res = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
+
+        if (!res.ok) {
+          throw new Error("Não foi possível obter os dados da sua conta Google.");
+        }
+
+        const googleUser = await res.json();
+
+        // Salva a sessão local do Google caso o app consulte o usuário autenticado
+        localStorage.setItem(
+          "fritz_google_user",
+          JSON.stringify({
+            sub: googleUser.sub,
+            email: googleUser.email,
+            name: googleUser.name,
+            picture: googleUser.picture,
+            loggedInAt: Date.now(),
+          })
+        );
+
+        let targetReturnTo = returnTo;
+        if (rawState) {
+          try {
+            const parsed = JSON.parse(atob(rawState));
+            if (parsed?.returnTo) targetReturnTo = parsed.returnTo;
+          } catch {
+            // mantém returnTo padrão se o state não for JSON válido
+          }
+        }
+
+        window.location.href = await afterAuthPath(targetReturnTo);
+      } catch (err) {
+        setError(err?.message || "Falha ao concluir o login com o Google.");
+        setBusy(false);
+      }
+    })();
+  }, [returnTo]);
+
   async function submit(e) {
     e.preventDefault();
     setError("");

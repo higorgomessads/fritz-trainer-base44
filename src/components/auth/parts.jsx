@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { GoogleIcon } from "./GoogleIcon";
-import { signInWithProvider } from "@/lib/authMfaFlow";
 import { returnToSearch } from "@/lib/authReturnTo";
 
 // Small pieces the auth pages share.
@@ -31,16 +31,59 @@ export function SubmitButton({ busy, busyLabel, children, ...props }) {
   );
 }
 
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+
 export function GoogleButton({ returnTo, onError }) {
+  const [loading, setLoading] = useState(false);
+
+  function handleGoogleClick() {
+    onError?.("");
+
+    if (!GOOGLE_CLIENT_ID) {
+      onError?.("VITE_GOOGLE_CLIENT_ID não está configurado.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const redirectUri = `${window.location.origin}/login`;
+      const statePayload = btoa(JSON.stringify({ returnTo: returnTo || "/" }));
+
+      const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+      authUrl.searchParams.set("client_id", GOOGLE_CLIENT_ID);
+      authUrl.searchParams.set("redirect_uri", redirectUri);
+      authUrl.searchParams.set("response_type", "token");
+      authUrl.searchParams.set("scope", "openid email profile");
+      authUrl.searchParams.set("state", statePayload);
+      authUrl.searchParams.set("prompt", "select_account");
+
+      window.location.href = authUrl.toString();
+    } catch (err) {
+      setLoading(false);
+      onError?.(err?.message || "Não foi possível entrar com o Google.");
+    }
+  }
+
   return (
     <Button
       type="button"
       variant="outline"
       className="mb-6 h-12 w-full text-sm font-medium"
-      onClick={() => signInWithProvider("google", returnTo).catch((err) => onError(err.message || "Não foi possível entrar com o Google."))}
+      disabled={loading}
+      onClick={handleGoogleClick}
     >
-      <GoogleIcon className="mr-2 h-5 w-5" />
-      Continuar com Google
+      {loading ? (
+        <>
+          <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+          Redirecionando para o Google...
+        </>
+      ) : (
+        <>
+          <GoogleIcon className="mr-2 h-5 w-5" />
+          Continuar com Google
+        </>
+      )}
     </Button>
   );
 }
